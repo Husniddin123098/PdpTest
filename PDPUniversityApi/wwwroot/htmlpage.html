@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="PDP University onlayn login sahifasi">
+    <meta name="robots" content="index, follow">
+    <title>PDP University</title>
+</head>
+<body>
+    <h1>🎓 PDP University</h1>
+
+    <form id="loginForm">
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Telegram Username" required /><br /><br />
+
+        <label>Code:</label>
+        <input type="text" id="code" placeholder="6 xonali kod" required /><br /><br />
+
+        <button type="submit">Kirish</button>
+    </form>
+
+    <p id="result" style="color:red;"></p>
+
+    <p>
+        Telegram bot orqali parol olish:
+        <a href="https://t.me/Get_ThisPageBot" target="_blank">@Get_ThisPageBot</a>
+    </p>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const username = document.getElementById("username").value.trim();
+            const code = document.getElementById("code").value.trim();
+
+            const res = await fetch("/api/Login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, code })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                document.body.innerHTML = "<h1>🎉 Xush kelibsiz, @" + username + "!</h1>";
+            } else {
+                document.getElementById("result").innerText = data.message || "Login xato!";
+            }
+        });
+    </script>
+</body>
+</html>
